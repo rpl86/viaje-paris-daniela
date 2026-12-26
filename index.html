@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Viaje a París de Daniela</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    .daniela-float {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen font-sans antialiased">
+
+  <div class="max-w-md mx-auto px-4 py-5 pb-12 space-y-4">
+    <!-- Cabecera -->
+    <header class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-blue-700 text-white flex items-center justify-center shadow-md shrink-0 overflow-hidden border border-white/60">
+          <!-- Icono parisino (Torre Eiffel + bandera) -->
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4L18.5 14L15 24L11 35H15.5L17.5 29H22.5L24.5 35H29L25 24L21.5 14L20 4Z" fill="#ffffff"/>
+            <path d="M16 20H24" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M14 25.5H26" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="20" cy="4" r="1.8" fill="#fde047"/>
+            <path d="M18 35C18 31.8 22 31.8 22 35" fill="#1e3a8a"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
+            Viaje a París de Daniela
+          </h1>
+          <p class="text-xs text-slate-500">Objetivo: ¡rumbo a la Torre Eiffel! 🇫🇷</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="openConfigBtn"
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 active:scale-95 transition shrink-0"
+      >
+        <span>⚙️</span>
+        <span><span id="lblPrecio">2</span>€/u · <span id="lblTotalMax">50</span></span>
+      </button>
+    </header>
+
+    <!-- Barra de progreso superior hacia la Torre Eiffel con la cara de Daniela -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2">
+      <div class="flex items-center justify-between text-xs font-bold">
+        <span id="danielaMoodText" class="text-rose-600">¡Empieza la aventura!</span>
+        <span id="progressPercent" class="text-slate-600">0%</span>
+      </div>
+
+      <div class="relative pt-11 pb-2">
+        <!-- Pista de progreso -->
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+          <div
+            id="progressFillTop"
+            class="h-full rounded-full bg-gradient-to-r from-blue-600 via-white to-rose-500 transition-all duration-500"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <!-- Marcador animado: Cara de Daniela -->
+        <div
+          id="danielaMarker"
+          class="absolute top-0 -translate-x-1/2 transition-all duration-500 ease-out z-10 pointer-events-none"
+          style="left: 7%"
+        >
+          <div id="danielaAvatar" class="w-11 h-11 daniela-float drop-shadow-md"></div>
+        </div>
+
+        <!-- Meta al 100%: Torre Eiffel -->
+        <div class="absolute right-0 -top-0.5 flex flex-col items-center pointer-events-none">
+          <svg viewBox="0 0 36 44" class="w-8 h-10 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2L16.2 14L12.5 26L8 42H13.2L15.2 34H20.8L22.8 42H28L23.5 26L19.8 14L18 2Z" fill="#334155"/>
+            <path d="M13.5 21H22.5" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M11 28H25" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M15.5 42C15.5 37.5 20.5 37.5 20.5 42" fill="#f1f5f9"/>
+            <circle cx="18" cy="2" r="1.6" fill="#f59e0b"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-500">
+        <span>0 papeletas</span>
+        <span id="remainingBanner" class="font-semibold text-slate-700">Faltan 50 para París</span>
+        <span>50 🇫🇷</span>
+      </div>
+    </section>
+
+    <!-- Panel de resumen (Dashboard) -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+          <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Vendidas / Quedan</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-0.5" id="statVendidas">0 / 50</div>
+        </div>
+        <div class="bg-emerald-50 rounded-xl p-3 text-center border border-emerald-100">
+          <div class="text-[11px] font-medium text-emerald-700 uppercase tracking-wide">Cobrado</div>
+          <div class="text-xl font-extrabold text-emerald-600 mt-0.5" id="statCobrado">0 €</div>
+        </div>
+        <div class="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
+          <div class="text-[11px] font-medium text-amber-700 uppercase tracking-wide">Pendiente</div>
+          <div class="text-xl font-extrabold text-amber-600 mt-0.5" id="statPendiente">0 €</div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+          <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Total Vendido</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-0.5" id="statTotal">0 €</div>
+        </div>
+      </div>
+
+      <!-- Desglose por método de pago cobrado -->
+      <div class="flex items-center justify-around pt-1 text-xs text-slate-600 border-t border-slate-100">
+        <span>💵 Efectivo cobrado: <strong id="subEfectivo" class="text-slate-900">0 €</strong></span>
+        <span class="text-slate-300">|</span>
+        <span>📱 Bizum cobrado: <strong id="subBizum" class="text-slate-900">0 €</strong></span>
+      </div>
+    </section>
+
+    <!-- Formulario para añadir venta -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+      <h2 class="text-sm font-bold text-slate-900">Nueva venta</h2>
+
+      <div>
+        <label for="nombre" class="block text-xs font-semibold text-slate-500 mb-1">Nombre del comprador</label>
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Ej. Laura García"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="cantidad" class="block text-xs font-semibold text-slate-500 mb-1">Cantidad</label>
+          <input
+            type="number"
+            id="cantidad"
+            value="1"
+            min="1"
+            max="50"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Método de pago</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              id="btnEfectivo"
+              class="py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-sm"
+            >
+              Efectivo
+            </button>
+            <button
+              type="button"
+              id="btnBizum"
+              class="py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+            >
+              Bizum
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-500 mb-1">Estado del pago</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="btnPagado"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold border transition bg-emerald-600 text-white border-emerald-600 shadow-sm"
+          >
+            ✓ Pagado
+          </button>
+          <button
+            type="button"
+            id="btnPendiente"
+            class="py-2.5 px-3 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+          >
+            ⏳ Pendiente
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="guardarVentaBtn"
+        class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-bold shadow-sm transition"
+      >
+        Añadir venta
+      </button>
+    </section>
+
+    <!-- Listado de ventas -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-900">Registro de ventas</h2>
+        <span id="countVentas" class="text-xs font-semibold text-slate-400">0 registros</span>
+      </div>
+
+      <div id="listaVentas" class="divide-y divide-slate-100">
+        <!-- Se rellena dinámicamente -->
+      </div>
+
+      <button
+        type="button"
+        id="copiarResumenBtn"
+        class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
+      >
+        <span>📋</span>
+        <span>Copiar resumen (para WhatsApp)</span>
+      </button>
+      <button
+        type="button"
+        id="abrirImportarBtn"
+        class="w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 active:scale-[0.98] text-blue-700 text-xs font-bold transition flex items-center justify-center gap-1.5"
+      >
+        <span>📥</span>
+        <span>Importar resumen</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- Modal de Importar resumen -->
+  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-5 shadow-xl space-y-4">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Importar resumen</h3>
+        <p class="text-xs text-slate-500 mt-1">Pega aquí el texto que copiaste para WhatsApp para recuperar las ventas.</p>
+      </div>
+      <textarea
+        id="importText"
+        rows="6"
+        placeholder="- Laura: 2 pap. (4 €) | Bizum | Pagado"
+        class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 resize-none"
+      ></textarea>
+      <div class="flex gap-2 justify-end pt-1">
+        <button type="button" id="cancelImportBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+        <button type="button" id="confirmImportBtn" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Importar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Configuración (sin prompt) -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-xl space-y-4">
+      <h3 class="text-base font-bold text-slate-900">Configuración</h3>
+      <div class="space-y-3">
+        <div>
+          <label for="inputPrecio" class="block text-xs font-semibold text-slate-500 mb-1">Precio por papeleta (€)</label>
+          <input type="number" id="inputPrecio" min="0.5" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label for="inputTotalMax" class="block text-xs font-semibold text-slate-500 mb-1">Total de papeletas</label>
+          <input type="number" id="inputTotalMax" min="1" step="1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-500" />
+        </div>
+      </div>
+      <div class="flex gap-2 justify-end pt-1">
+        <button type="button" id="cancelConfigBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+        <button type="button" id="saveConfigBtn" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmación personalizado (sin confirm/alert) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl w-full max-w-xs p-5 shadow-xl space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirmar</h3>
+      <p id="confirmText" class="text-sm text-slate-600"></p>
+      <div class="flex gap-2 justify-end">
+        <button type="button" id="confirmCancelBtn" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancelar</button>
+        <button type="button" id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200"
+  ></div>
+
+  <script>
+    // Estado persistente en localStorage (2 € por defecto)
+    let config = JSON.parse(localStorage.getItem('daniela_paris_config')) || { precio: 2, totalMax: 50 };
+    let ventas = JSON.parse(localStorage.getItem('daniela_paris_ventas')) || [];
+    let metodoActual = 'Efectivo';
+    let estadoActual = 'Pagado';
+    let pendingConfirmAction = null;
+
+    function guardarStorage() {
+      localStorage.setItem('daniela_paris_config', JSON.stringify(config));
+      localStorage.setItem('daniela_paris_ventas', JSON.stringify(ventas));
+    }
+
+    // Generador de caricatura animada SVG de Daniela (tez morena, pelo moreno, cara alargada)
+    // que evoluciona en felicidad y look francés según el porcentaje (0-100)
+    function getDanielaSvg(pct) {
+      const hasScarf = pct >= 25;
+      const hasBeret = pct >= 50;
+      const hasBlush = pct >= 50;
+      const hasSparkles = pct >= 85;
+      const hasHearts = pct >= 100;
+
+      // Expresión de la boca según el progreso
+      let mouth = `<path d="M21 36.5 Q24 37 27 36.5" stroke="#5c2d16" stroke-width="1.8" stroke-linecap="round" fill="none"/>`;
+      if (pct >= 20 && pct < 50) {
+        mouth = `<path d="M20.5 35.8 Q24 38.8 27.5 35.8" stroke="#5c2d16" stroke-width="1.8" stroke-linecap="round" fill="none"/>`;
+      } else if (pct >= 50 && pct < 85) {
+        mouth = `<path d="M19.5 35 Q24 40.5 28.5 35" stroke="#5c2d16" stroke-width="1.8" stroke-linecap="round" fill="#fff"/>`;
+      } else if (pct >= 85) {
+        mouth = `<path d="M19 34.5 Q24 41.5 29 34.5 Z" fill="#e11d48" stroke="#5c2d16" stroke-width="1.2"/>
+                 <path d="M20.5 35.2 Q24 37.2 27.5 35.2" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
+      }
+
+      // Ojos: más abiertos/brillantes a medida que sube
+      const eyes = pct >= 85
+        ? `<path d="M18.2 28.5 Q20 26.2 21.8 28.5" stroke="#23120b" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+           <path d="M26.2 28.5 Q28 26.2 29.8 28.5" stroke="#23120b" stroke-width="1.8" stroke-linecap="round" fill="none"/>`
+        : `<ellipse cx="20" cy="28.2" rx="1.6" ry="1.9" fill="#23120b"/>
+           <ellipse cx="28" cy="28.2" rx="1.6" ry="1.9" fill="#23120b"/>
+           <circle cx="20.6" cy="27.5" r="0.55" fill="#fff"/>
+           <circle cx="28.6" cy="27.5" r="0.55" fill="#fff"/>`;
+
+      // Pañuelo francés (rojo/azul)
+      const scarf = hasScarf
+        ? `<path d="M16 42.5 Q24 46 32 42.5 L31 46.5 Q24 48.5 17 46.5 Z" fill="#e11d48"/>
+           <path d="M25 45 L31.5 47.5 L29.5 49.5 L24 46.5 Z" fill="#be123c"/>`
+        : '';
+
+      // Boina francesa (roja)
+      const beret = hasBeret
+        ? `<path d="M11 19 C11 11.5 35 10.5 37 18 C37.5 20.5 34 21.5 24 21.5 C15 21.5 10.5 21 11 19 Z" fill="#be123c" stroke="#881337" stroke-width="1"/>
+           <circle cx="24" cy="11.5" r="2" fill="#9f1239"/>`
+        : '';
+
+      const blush = hasBlush
+        ? `<ellipse cx="17.2" cy="32.5" rx="2.2" ry="1.2" fill="#f43f5e" opacity="0.45"/>
+           <ellipse cx="30.8" cy="32.5" rx="2.2" ry="1.2" fill="#f43f5e" opacity="0.45"/>`
+        : '';
+
+      const sparkles = hasSparkles
+        ? `<path d="M7 14 L8 11 L9 14 L12 15 L9 16 L8 19 L7 16 L4 15 Z" fill="#f59e0b"/>
+           <path d="M40 12 L40.8 10 L41.6 12 L43.6 12.8 L41.6 13.6 L40.8 15.6 L40 13.6 L38 12.8 Z" fill="#f43f5e"/>`
+        : '';
+
+      const hearts = hasHearts
+        ? `<text x="3" y="29" font-size="8">❤️</text><text x="36" y="29" font-size="8">✨</text>`
+        : '';
+
+      return `
+        <svg viewBox="0 0 48 50" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          ${sparkles}
+          ${hearts}
+          <!-- Pelo moreno largo trasero -->
+          <path d="M12 24 C10 34 11 43 13 46 L35 46 C37 43 38 34 36 24 C36 13 12 13 12 24 Z" fill="#2b170e"/>
+          <!-- Cuello -->
+          <rect x="20.5" y="39" width="7" height="6" rx="2" fill="#c99672"/>
+          <!-- Cara alargada tez morena clara -->
+          <ellipse cx="24" cy="28.5" rx="9.5" ry="12.8" fill="#dfb08c" stroke="#b8835e" stroke-width="0.9"/>
+          <!-- Pelo moreno flequillo lateral -->
+          <path d="M14 23 C14 14 34 14 34 23 C31 19 25 18 19 20 C16.5 21 15 22 14 23 Z" fill="#2b170e"/>
+          ${beret}
+          ${blush}
+          ${eyes}
+          <!-- Cejas -->
+          <path d="M17.8 24.5 Q20 23.4 22.2 24.6" stroke="#2b170e" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M25.8 24.6 Q28 23.4 30.2 24.5" stroke="#2b170e" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <!-- Nariz -->
+          <path d="M24 29.8 Q23 32 24.4 32.5" stroke="#b8835e" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+          ${mouth}
+          ${scarf}
+        </svg>
+      `;
+    }
+
+    function getMoodMessage(pct) {
+      if (pct >= 100) return '¡Ouiii! ¡Daniela se va a París! 🗼🎉';
+      if (pct >= 80) return '¡Casi en la Torre Eiffel! 🇫🇷✨';
+      if (pct >= 50) return '¡Look francés activado! ¡Mitad hecha!';
+      if (pct >= 25) return '¡Ya tiene pañuelo y sonrisa! 😊';
+      if (pct > 0) return '¡Buen comienzo rumbo a París!';
+      return '¡Empieza la aventura!';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    function askConfirm(title, text, okLabel, okColorClass, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmText').textContent = text;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.textContent = okLabel;
+      okBtn.className = `px-4 py-2 rounded-xl text-white text-xs font-bold ${okColorClass}`;
+      pendingConfirmAction = onOk;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      pendingConfirmAction = null;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setMetodo(m) {
+      metodoActual = m;
+      const btnEf = document.getElementById('btnEfectivo');
+      const btnBz = document.getElementById('btnBizum');
+      const activeCls = 'py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-sm';
+      const inactiveCls = 'py-2.5 px-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+      btnEf.className = m === 'Efectivo' ? activeCls : inactiveCls;
+      btnBz.className = m === 'Bizum' ? activeCls : inactiveCls;
+    }
+
+    function setEstado(e) {
+      estadoActual = e;
+      const btnPag = document.getElementById('btnPagado');
+      const btnPen = document.getElementById('btnPendiente');
+      const activeGreen = 'py-2.5 px-3 rounded-xl text-xs font-bold border transition bg-emerald-600 text-white border-emerald-600 shadow-sm';
+      const activeOrange = 'py-2.5 px-3 rounded-xl text-xs font-bold border transition bg-amber-500 text-white border-amber-500 shadow-sm';
+      const inactive = 'py-2.5 px-3 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+      btnPag.className = e === 'Pagado' ? activeGreen : inactive;
+      btnPen.className = e === 'Pendiente' ? activeOrange : inactive;
+    }
+
+    function addSaleRecord(nombre, cantidad) {
+      ventas.unshift({
+        id: Date.now(),
+        nombre,
+        cantidad,
+        metodo: metodoActual,
+        estado: estadoActual,
+      });
+      document.getElementById('nombre').value = '';
+      document.getElementById('cantidad').value = '1';
+      guardarStorage();
+      render();
+      showToast('Venta añadida');
+    }
+
+    function guardarVenta() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const cantidad = parseInt(document.getElementById('cantidad').value, 10);
+
+      if (!nombre) {
+        showToast('Escribe el nombre del comprador');
+        document.getElementById('nombre').focus();
+        return;
+      }
+      if (!cantidad || cantidad < 1) {
+        showToast('La cantidad debe ser al menos 1');
+        return;
+      }
+
+      const vendidas = ventas.reduce((acc, v) => acc + v.cantidad, 0);
+      if (vendidas + cantidad > config.totalMax) {
+        const quedan = Math.max(0, config.totalMax - vendidas);
+        askConfirm(
+          'Límite superado',
+          `Solo quedan ${quedan} papeletas. ¿Quieres añadir ${cantidad} de todos modos?`,
+          'Añadir igualmente',
+          'bg-blue-600',
+          () => addSaleRecord(nombre, cantidad)
+        );
+        return;
+      }
+
+      addSaleRecord(nombre, cantidad);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toggleEstado(id) {
+      const v = ventas.find((x) => x.id === id);
+      if (v) {
+        v.estado = v.estado === 'Pagado' ? 'Pendiente' : 'Pagado';
+        guardarStorage();
+        render();
+        showToast(`Marcado como ${v.estado}`);
+      }
+    }
+
+    function borrarVenta(id) {
+      askConfirm(
+        'Eliminar venta',
+        '¿Seguro que quieres eliminar este registro?',
+        'Eliminar',
+        'bg-red-600',
+        () => {
+          ventas = ventas.filter((x) => x.id !== id);
+          guardarStorage();
+          render();
+          showToast('Registro eliminado');
+        }
+      );
+    }
+
+    function render() {
+      document.getElementById('lblPrecio').textContent = config.precio;
+      document.getElementById('lblTotalMax').textContent = config.totalMax;
+
+      let vendidas = 0;
+      let cobrado = 0;
+      let pendiente = 0;
+      let efectivo = 0;
+      let bizum = 0;
+
+      ventas.forEach((v) => {
+        const imp = v.cantidad * config.precio;
+        vendidas += v.cantidad;
+        if (v.estado === 'Pagado') {
+          cobrado += imp;
+          if (v.metodo === 'Efectivo') efectivo += imp;
+          else bizum += imp;
+        } else {
+          pendiente += imp;
+        }
+      });
+
+      const quedan = Math.max(0, config.totalMax - vendidas);
+      const pct = Math.min(100, Math.round((vendidas / config.totalMax) * 100));
+
+      document.getElementById('statVendidas').textContent = `${vendidas} / ${quedan}`;
+      document.getElementById('statCobrado').textContent = `${cobrado} €`;
+      document.getElementById('statPendiente').textContent = `${pendiente} €`;
+      document.getElementById('statTotal').textContent = `${cobrado + pendiente} €`;
+      document.getElementById('subEfectivo').textContent = `${efectivo} €`;
+      document.getElementById('subBizum').textContent = `${bizum} €`;
+
+      // Actualizar barra de progreso superior y caricatura de Daniela
+      document.getElementById('progressFillTop').style.width = `${pct}%`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('danielaMoodText').textContent = getMoodMessage(pct);
+      document.getElementById('remainingBanner').textContent =
+        quedan > 0 ? `Faltan ${quedan} para París` : '¡Objetivo completado! 🎉';
+
+      // Limitar posición horizontal del marcador para que no se salga de la barra
+      const markerLeft = Math.max(7, Math.min(90, pct));
+      document.getElementById('danielaMarker').style.left = `${markerLeft}%`;
+      document.getElementById('danielaAvatar').innerHTML = getDanielaSvg(pct);
+
+      document.getElementById('countVentas').textContent = `${ventas.length} ${ventas.length === 1 ? 'registro' : 'registros'}`;
+
+      const lista = document.getElementById('listaVentas');
+      if (ventas.length === 0) {
+        lista.innerHTML = '<div class="text-center text-slate-400 text-xs py-6">Todavía no hay ventas registradas.</div>';
+        return;
+      }
+
+      lista.innerHTML = ventas
+        .map((v) => {
+          const imp = v.cantidad * config.precio;
+          const isPagado = v.estado === 'Pagado';
+          const badgeCls = isPagado
+            ? 'bg-emerald-100 text-emerald-700'
+            : 'bg-amber-100 text-amber-700';
+          return `
+            <div class="flex items-center justify-between gap-2 py-3">
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(v.nombre)}</div>
+                <div class="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">
+                  <span>${v.cantidad} pap. (${imp} €) · ${v.metodo}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${badgeCls}">${v.estado}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="toggleEstado(${v.id})"
+                  class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition whitespace-nowrap ${
+                    isPagado
+                      ? 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+                      : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                  }"
+                >
+                  ${isPagado ? 'Establecer como pendiente' : 'Establecer como pagado'}
+                </button>
+                <button
+                  type="button"
+                  onclick="borrarVenta(${v.id})"
+                  aria-label="Eliminar"
+                  class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 text-[11px] font-bold transition"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function copiarResumen() {
+      const vendidas = ventas.reduce((acc, v) => acc + v.cantidad, 0);
+      const cobrado = ventas
+        .filter((v) => v.estado === 'Pagado')
+        .reduce((acc, v) => acc + v.cantidad * config.precio, 0);
+      const pendiente = ventas
+        .filter((v) => v.estado === 'Pendiente')
+        .reduce((acc, v) => acc + v.cantidad * config.precio, 0);
+
+      let txt = `🗼 *Viaje a París de Daniela*\n`;
+      txt += `Vendidas: ${vendidas}/${config.totalMax} (quedan ${Math.max(0, config.totalMax - vendidas)})\n`;
+      txt += `Cobrado: ${cobrado} € | Pendiente: ${pendiente} €\n\n`;
+      ventas.forEach((v) => {
+        txt += `- ${v.nombre}: ${v.cantidad} pap. (${v.cantidad * config.precio} €) | ${v.metodo} | ${v.estado}\n`;
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Resumen copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar el texto');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function abrirImportModal() {
+      document.getElementById('importText').value = '';
+      const modal = document.getElementById('importModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('importText').focus();
+    }
+
+    function cerrarImportModal() {
+      const modal = document.getElementById('importModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function importarResumen() {
+      const raw = document.getElementById('importText').value.trim();
+      if (!raw) {
+        showToast('Pega primero el texto del resumen');
+        return;
+      }
+
+      const lineas = raw.split('\n');
+      const regex = /^-\s*(.+?):\s*(\d+)\s*pap\.\s*\([^)]*\)\s*\|\s*(Efectivo|Bizum)\s*\|\s*(Pagado|Pendiente)/i;
+      const nuevasVentas = [];
+
+      lineas.forEach((linea, idx) => {
+        const match = linea.trim().match(regex);
+        if (match) {
+          nuevasVentas.push({
+            id: Date.now() + idx,
+            nombre: match[1].trim(),
+            cantidad: parseInt(match[2], 10),
+            metodo: match[3].toLowerCase() === 'bizum' ? 'Bizum' : 'Efectivo',
+            estado: match[4].toLowerCase() === 'pendiente' ? 'Pendiente' : 'Pagado',
+          });
+        }
+      });
+
+      if (nuevasVentas.length === 0) {
+        showToast('No se encontraron ventas válidas en el texto');
+        return;
+      }
+
+      cerrarImportModal();
+
+      if (ventas.length > 0) {
+        askConfirm(
+          'Importar ventas',
+          `Se han encontrado ${nuevasVentas.length} ventas. ¿Quieres reemplazar la lista actual?`,
+          'Reemplazar',
+          'bg-blue-600',
+          () => {
+            ventas = nuevasVentas;
+            guardarStorage();
+            render();
+            showToast(`${nuevasVentas.length} ventas importadas`);
+          }
+        );
+      } else {
+        ventas = nuevasVentas;
+        guardarStorage();
+        render();
+        showToast(`${nuevasVentas.length} ventas importadas`);
+      }
+    }
+
+    // Eventos
+    document.getElementById('btnEfectivo').addEventListener('click', () => setMetodo('Efectivo'));
+    document.getElementById('btnBizum').addEventListener('click', () => setMetodo('Bizum'));
+    document.getElementById('btnPagado').addEventListener('click', () => setEstado('Pagado'));
+    document.getElementById('btnPendiente').addEventListener('click', () => setEstado('Pendiente'));
+    document.getElementById('guardarVentaBtn').addEventListener('click', guardarVenta);
+    document.getElementById('copiarResumenBtn').addEventListener('click', copiarResumen);
+    document.getElementById('abrirImportarBtn').addEventListener('click', abrirImportModal);
+    document.getElementById('cancelImportBtn').addEventListener('click', cerrarImportModal);
+    document.getElementById('confirmImportBtn').addEventListener('click', importarResumen);
+
+    document.getElementById('openConfigBtn').addEventListener('click', () => {
+      document.getElementById('inputPrecio').value = config.precio;
+      document.getElementById('inputTotalMax').value = config.totalMax;
+      const modal = document.getElementById('configModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('cancelConfigBtn').addEventListener('click', () => {
+      const modal = document.getElementById('configModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('saveConfigBtn').addEventListener('click', () => {
+      const p = Number(document.getElementById('inputPrecio').value);
+      const t = parseInt(document.getElementById('inputTotalMax').value, 10);
+      if (p > 0) config.precio = p;
+      if (t > 0) config.totalMax = t;
+      guardarStorage();
+      render();
+      const modal = document.getElementById('configModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      showToast('Configuración guardada');
+    });
+
+    document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      const action = pendingConfirmAction;
+      closeConfirm();
+      if (action) action();
+    });
+
+    render();
+  </script>
+</body>
+</html>

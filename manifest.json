@@ -1,0 +1,16 @@
+{
+  "name": "Viaje a París de Daniela",
+  "short_name": "París Daniela",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23e11d48'/%3E%3Cpath d='M256 64L236 192L192 320L144 448H200L224 376H288L312 448H368L320 320L276 192L256 64Z' fill='%23ffffff'/%3E%3Cpath d='M200 272H312' stroke='%231d4ed8' stroke-width='24' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='64' r='20' fill='%23fde047'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
